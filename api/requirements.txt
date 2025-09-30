@@ -1,0 +1,14 @@
+flask
+Flask
+httpx
+python-dotenv
+flask-cors
+pydantic
+supabase
+gunicorn
+backoff
+PyPDF2
+python-docx
+openai
+requests
+
