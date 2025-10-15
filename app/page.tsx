@@ -88,7 +88,7 @@ const Landing = () => {
                 <div className="flex-1 space-y-4 sm:space-y-6">
                   <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 leading-tight">Simplify College Applications</h1>
                   <p className="text-lg sm:text-xl text-gray-600">
-                    Collegiate helps students navigate college applications, explore institutions, and craft compelling application essays—all in one place.
+                    Manushri testCollegiate helps students navigate college applications, explore institutions, and craft compelling application essays—all in one place.
                   </p>
                   <div className="pt-2 flex flex-wrap gap-3">
                     <Link href="/signup">
