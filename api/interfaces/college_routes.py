@@ -17,27 +17,23 @@ college_routes = Blueprint('colleges', __name__)
 load_dotenv(join(dirname(__file__), '..', '.env'))
 
 # Configuration for the College Scorecard API 
-API_KEY = os.getenv('COLLEGE_SCORECARD_API_KEY')
-BASE_URL = 'https://api.data.gov/ed/collegescorecard/v1/schools'
+SCORECARD_API_KEY = os.getenv('COLLEGE_SCORECARD_API_KEY')
+SCORECARD_BASE_URL = os.getenv('COLLEGE_SCORECARD_BASE_URL')
 
-# Configure DeepSeek API via OpenAI SDK
+# Configure OpenAI API
 # (No need to explicitly create a separate client—just update openai's settings before calling)
-DEEPSEEK_API_URL = os.getenv("DEEPSEEK_API_URL")
-DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 # Configure Supabase
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-#print("SUPABASE_URL:", os.getenv("SUPABASE_URL"))
-#print("SUPABASE_KEY:", os.getenv("SUPABASE_KEY"))
-
 # ------------------ College Search Endpoint ------------------
 @college_routes.route('/api/colleges/search')
 def search_colleges():
     params = {
-        'api_key': API_KEY,
+        'api_key': SCORECARD_API_KEY,
         'per_page': '20',
     }
     if name := request.args.get('name'):
@@ -76,7 +72,7 @@ def search_colleges():
     print("final params:", params)
     
     try:
-        response = httpx.get(BASE_URL, params=params)
+        response = httpx.get(SCORECARD_BASE_URL, params=params)
         response.raise_for_status()
         response_json = response.json()
         try:
@@ -89,7 +85,7 @@ def search_colleges():
         print(f"Error: {str(e)}")
         return jsonify({'error': str(e)}), 500
 
-# ------------------ Essay Outline Generation Endpoint (using DeepSeek) ------------------
+# ------------------ Essay Outline Generation Endpoint (using ChatGPT) ------------------
 
 @college_routes.route('/generate-outline', methods=['POST'])
 def generate_outline():
@@ -108,11 +104,11 @@ Responses:
 - What colleges should know about me: {responses.get('collegeInfo')}
         """
 
-        # Set up OpenAI client with DeepSeek settings
-        client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_API_URL)
+        # Set up OpenAI client with ChatGPT settings
+        client = OpenAI(api_key=OPENAI_API_KEY)
 
         response = client.chat.completions.create(
-            model="deepseek-chat",
+            model="gpt-4o",
             messages=[
                 {
                     "role": "system",
@@ -140,7 +136,9 @@ Responses:
         traceback.print_exc()
         return jsonify({"error": str(e)}), 500
 
-# ------------------ Resume Upload & Feedback Endpoint (using DeepSeek) ------------------
+# ------------------ Resume Upload & Feedback Endpoint (using ChatGPT) ------------------
+# !!NOTE!!:This will be moved in the future. If you are working on it, please be aware of potential merge conflicts, 
+# or build new functionality in openai_routes.py
 def extract_text(file_path, mime_type):
     extension = os.path.splitext(file_path)[1].lower()
     if extension == '.pdf':
@@ -182,14 +180,12 @@ Please review the following resume and provide at specific recommendations on ho
 Resume Content:
 {resume_text}
         """
-        # Configure OpenAI SDK to use DeepSeek for resume feedback
-        openai.api_key = DEEPSEEK_API_KEY
-        openai.api_base = DEEPSEEK_API_URL
+        openai.api_key = OPENAI_API_KEY
 
-        client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_API_URL)
+        client = OpenAI(api_key=OPENAI_API_KEY)
 
         response = client.chat.completions.create(
-            model="deepseek-chat",
+            model="gpt-4o",
             messages=[
                 {"role": "system", "content": "You are a professional career coach who provides detailed feedback on resumes."},
                 {"role": "user", "content": prompt}

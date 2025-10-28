@@ -34,7 +34,7 @@ const ChatBox = React.forwardRef<HTMLDivElement, ChatBoxProps>(
       setMessages((prev) => [...prev, { text: '', sender: 'ai' }]);
 
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/deepseek/stream`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/openai/stream`, {
 		  method: 'POST',
 		  headers: { 'Content-Type': 'application/json' },
 		  body: JSON.stringify({ message }),
