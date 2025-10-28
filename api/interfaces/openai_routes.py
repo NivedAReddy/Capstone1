@@ -4,10 +4,11 @@ import requests
 import os
 import json
 
-deepseek_routes = Blueprint('deepseek', __name__)
-DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
+openai_routes = Blueprint('openai', __name__, url_prefix='/api/openai')
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_API_URL = os.getenv("OPENAI_API_URL")
 
-@deepseek_routes.route('/stream', methods=['POST', 'OPTIONS'])
+@openai_routes.route('/stream', methods=['POST', 'OPTIONS'])
 @cross_origin(origin="http://localhost:3000")  # Optional: adds per-route CORS
 def stream_chat():
     if request.method == 'OPTIONS':
@@ -18,13 +19,13 @@ def stream_chat():
     def generate():
         try:
             response = requests.post(
-                "https://api.deepseek.com/v1/chat/completions",
+                OPENAI_API_URL,
                 headers={
-                    "Authorization": f"Bearer {DEEPSEEK_API_KEY}",
+                    "Authorization": f"Bearer {OPENAI_API_KEY}",
                     "Content-Type": "application/json"
                 },
                 json={
-                  "model": "deepseek-chat",
+                  "model": "gpt-4o",
                   "messages": [
                     { "role": "system", "content": "Respond concisely and directly. Limit responses to 2-3 sentences." },
                     { "role": "user", "content": user_message }
