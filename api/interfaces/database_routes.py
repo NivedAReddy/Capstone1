@@ -8,7 +8,7 @@ url: str = os.getenv("SUPABASE_URL")
 key: str = os.getenv("SUPABASE_KEY")
 supabase: Client = create_client(url, key)
 
-database_routes = Blueprint('database', __name__, url_prefix='/api/database')
+database_routes = Blueprint('database_routes', __name__, url_prefix='/api/database')
 
 # Inserts an instance of the college model using the currently logged in user for the user_id (domain/college.py)
 @database_routes.route('/insert', methods=['POST'])

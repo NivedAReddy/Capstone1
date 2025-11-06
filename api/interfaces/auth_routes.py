@@ -7,7 +7,7 @@ from flask import Blueprint, request, jsonify
 load_dotenv()
 
 # Create blueprint with a name that matches import
-auth_routes = Blueprint('auth', __name__, url_prefix='/api/auth')
+auth_routes = Blueprint('auth_routes', __name__, url_prefix='/api/auth')
 
 # Get Supabase credentials with proper error handling
 supabase_url = os.environ.get("SUPABASE_URL")

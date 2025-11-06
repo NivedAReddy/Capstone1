@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from domain.college import APIResponse  # used in college search endpoint
 from os.path import join, dirname
 
-college_routes = Blueprint('college', __name__, url_prefix='/api/college')
+college_routes = Blueprint('college_routes', __name__, url_prefix='/api/college')
 # Since college_routes.py is in "api/interfaces" and .env is in "api",
 # we need to go up one directory:
 load_dotenv(join(dirname(__file__), '..', '.env'))

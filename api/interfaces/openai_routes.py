@@ -1,7 +1,6 @@
 import tempfile
 import traceback
 from flask import Blueprint, jsonify, request, Response, stream_with_context
-from flask_cors import cross_origin
 import openai
 from datetime import datetime
 from supabase import create_client, Client
@@ -11,19 +10,34 @@ import json
 
 import supabase
 
-openai_routes = Blueprint('openai', __name__, url_prefix='/api/openai')
+openai_routes = Blueprint('openai_routes', __name__, url_prefix='/api/openai')
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENAI_API_URL = os.getenv("OPENAI_API_URL")
 
+# Configure Supabase
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+#@openai_routes.after_request
+#def add_cors_headers(resp):
+#    resp.headers.setdefault("Access-Control-Allow-Origin", "http://localhost:3000")
+#    resp.headers.setdefault("Access-Control-Allow-Credentials", "true")
+#    resp.headers.setdefault("Access-Control-Allow-Headers", "Content-Type, Authorization")
+#    resp.headers.setdefault("Access-Control-Allow-Methods", "POST, OPTIONS")
+#    return resp
+
 @openai_routes.route('/stream', methods=['POST', 'OPTIONS'])
-@cross_origin(origin="http://localhost:3000")  # Optional: adds per-route CORS
 def stream_chat():
     if request.method == 'OPTIONS':
         return '', 204  # Preflight response
-
+    
     user_message = request.json.get("message")
 
+    @stream_with_context
     def generate():
+        yield ""
+
         try:
             response = requests.post(
                 OPENAI_API_URL,
@@ -40,24 +54,34 @@ def stream_chat():
                   "temperature": 0.7,
                   "max_tokens": 150,
                   "stream": True
-                }
+                },
+                stream=True
             )
 
-            for line in response.iter_lines():
-                if line:
-                    decoded_line = line.decode("utf-8")
-                    if decoded_line.startswith("data: "):
-                        data_json = decoded_line.removeprefix("data: ").strip()
-                        if data_json == "[DONE]":
-                            break
-                        data = json.loads(data_json)
+            # If OpenAI didn’t accept, show the body so we can see the reason at least
+            if response.status_code != 200:
+                yield f"[Error {response.status_code}] {response.text}\n"
+                return
+
+
+            for line in response.iter_lines(chunk_size=1, decode_unicode=True):
+                if not line:
+                    continue
+                if line.startswith("data: "):
+                    payload = line[6:].strip()
+                    if payload == "[DONE]":
+                        break
+                    try:
+                        data = json.loads(payload)
                         chunk = data["choices"][0]["delta"].get("content", "")
-                        yield chunk
+                        if chunk:
+                            yield chunk
+                    except Exception as e:
+                        yield f"[ParseError] {e}\n"
         except Exception as e:
             yield f"[Error] {str(e)}"
 
-    return Response(stream_with_context(generate()), mimetype='text/plain')
-
+    return Response(generate(), mimetype='text/plain')
 
 # ------------------ Essay Outline Generation Endpoint (using ChatGPT) ------------------
 

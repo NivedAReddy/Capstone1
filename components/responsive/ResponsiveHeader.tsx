@@ -29,7 +29,7 @@ export function ResponsiveHeader({ pageTitle, navLinks, children }: ResponsiveHe
 
   if (!mounted) {
     return (
-      <header className="w-full backdrop-blur-md bg-primary/70 shadow-md">
+      <header className="w-full backdrop-blur-md bg-primary shadow-md">
         <div className="h-20 flex items-center justify-between px-4 sm:px-6 lg:px-12">
           <div className="w-24 h-8 bg-primary-foreground/20 rounded" />
           <div className="h-6 w-20 bg-primary-foreground/20 rounded hidden md:block" />
@@ -40,7 +40,7 @@ export function ResponsiveHeader({ pageTitle, navLinks, children }: ResponsiveHe
   }
 
   return (
-    <header className="w-full sticky top-0 z-50 backdrop-blur-lg bg-primary/70 shadow-md transition-all duration-300">
+    <header className="w-full sticky top-0 z-50 backdrop-blur-lg bg-primary shadow-md transition-all duration-300">
       <div className="w-full px-4 sm:px-6 lg:px-12">
         <div className="flex items-center justify-between h-20 transition-all duration-300">
           {/* Brand */}
