@@ -3,17 +3,15 @@ from dotenv import load_dotenv
 from flask import Blueprint, jsonify, request
 from supabase import Client, create_client
 
-from domain.college import College
-
 load_dotenv()
 url: str = os.getenv("SUPABASE_URL")
 key: str = os.getenv("SUPABASE_KEY")
 supabase: Client = create_client(url, key)
 
-database_routes = Blueprint('database', __name__)
+database_routes = Blueprint('database', __name__, url_prefix='/api/database')
 
 # Inserts an instance of the college model using the currently logged in user for the user_id (domain/college.py)
-@database_routes.route('/api/database/insert', methods=['POST'])
+@database_routes.route('/insert', methods=['POST'])
 def insert_college():
     try:
         auth_header = request.headers.get('Authorization')
@@ -90,7 +88,7 @@ def insert_college():
         return jsonify({'error': str(e)}), 400
 
 # Provides all of a user's saved colleges as a JSON object
-@database_routes.route('/api/database/list', methods=['GET'])
+@database_routes.route('/list', methods=['GET'])
 def get_saved_colleges():
     try:
         auth_header = request.headers.get('Authorization')
@@ -112,7 +110,7 @@ def get_saved_colleges():
         return jsonify({'error': str(e)}), 400
 
 # Deletes the college specified by user_colleges table id (not College Scorecard id)
-@database_routes.route('/api/database/delete/<int:college_id>', methods=['DELETE'])
+@database_routes.route('/delete/<int:college_id>', methods=['DELETE'])
 def delete_saved_college(college_id):
     try:
         auth_header = request.headers.get('Authorization')
