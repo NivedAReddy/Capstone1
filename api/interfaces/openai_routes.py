@@ -19,14 +19,6 @@ SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-#@openai_routes.after_request
-#def add_cors_headers(resp):
-#    resp.headers.setdefault("Access-Control-Allow-Origin", "http://localhost:3000")
-#    resp.headers.setdefault("Access-Control-Allow-Credentials", "true")
-#    resp.headers.setdefault("Access-Control-Allow-Headers", "Content-Type, Authorization")
-#    resp.headers.setdefault("Access-Control-Allow-Methods", "POST, OPTIONS")
-#    return resp
-
 @openai_routes.route('/stream', methods=['POST', 'OPTIONS'])
 def stream_chat():
     if request.method == 'OPTIONS':
