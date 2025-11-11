@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator, 
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu"
-import { Settings, LogOut } from "lucide-react"
+import { User, Settings, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { authService } from "@/app/features/auth/services/auth.service"
 
@@ -43,8 +43,12 @@ export function ProfileDropdown() {
     router.push('/')
   }
 
-  const handleSettings = () => {
+  const handleProfile = () => {
     router.push('/profile')
+  }
+
+  const handleSettings = () => {
+    router.push('/settings')
   }
 
   // Get first letter of name for avatar
@@ -91,11 +95,16 @@ export function ProfileDropdown() {
             </div>
           </div>
           <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={handleProfile} className="cursor-pointer">
+            <User className="mr-2 h-4 w-4" />
+            <span>Profile</span>
+          </DropdownMenuItem>
           <DropdownMenuItem onClick={handleSettings} className="cursor-pointer">
             <Settings className="mr-2 h-4 w-4" />
             <span>Settings</span>
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-red-600 focus:text-red-600">
             <LogOut className="mr-2 h-4 w-4" />
             <span>Logout</span>
           </DropdownMenuItem>
