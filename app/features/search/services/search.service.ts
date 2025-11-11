@@ -7,15 +7,18 @@ export interface SearchParams {
     signal?: AbortSignal;
 }
 
-export async function searchColleges({ filters, signal }: { filters: Filters; signal?: AbortSignal }) {
+export async function searchColleges({ filters, signal, page = 1, }: { filters: Filters; signal?: AbortSignal, page?: number }) {
   const params = new URLSearchParams();
 
   // append query params based on filters
-  if (filters.acceptanceRate) params.append('min_acceptance', filters.acceptanceRate[0].toString());
-  if (filters.actScore) params.append('min_act', filters.actScore[0].toString());
-  if (filters.satScore) params.append('min_sat', filters.satScore[0].toString());
-  if (filters.tuition?.inState) params.append('min_tuition_in', filters.tuition.inState[0].toString());
-  if (filters.tuition?.outOfState) params.append('min_tuition_out', filters.tuition.outOfState[0].toString());
+  if (filters.acceptanceRate && (filters.acceptanceRate[0] !== 0 || filters.acceptanceRate[1] !== 100)) params.append('min_acceptance', filters.acceptanceRate[0].toString());
+  if (filters.actScore && (filters.actScore[0] !== 1 || filters.actScore[1] !== 36)) params.append('min_act', filters.actScore[0].toString());
+  if (filters.satScore && (filters.satScore[0] !== 400 || filters.satScore[1] !== 1600)) params.append('min_sat', filters.satScore[0].toString());
+  if (filters.tuition?.inState && (filters.tuition.inState[0] !== 0 || filters.tuition.inState[1] !== 70000)) params.append('min_tuition_in', filters.tuition.inState[0].toString());
+  if (filters.tuition?.outOfState && (filters.tuition.outOfState[0] !== 0 || filters.tuition.outOfState[1] !== 70000)) params.append('min_tuition_out', filters.tuition.outOfState[0].toString());
+  if(filters.state && filters.state.trim()) {
+    params.append('state', filters.state.trim().toUpperCase());
+  }
 
   if (filters.diversity) {
     Object.entries(filters.diversity).forEach(([key, value]) => {
@@ -24,8 +27,9 @@ export async function searchColleges({ filters, signal }: { filters: Filters; si
   }
 
   if (filters.onlineOnly) {
-    params.append('distance_only', 'true');
+    params.append('online_only', 'true');
   }
+  params.append('page', page.toString()); //new edit adding line for page number
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
   const MAX_RETRIES = 3;

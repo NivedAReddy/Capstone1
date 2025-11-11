@@ -17,6 +17,6 @@ export interface Filters {
     };
     onlineOnly: boolean;
     sortBy: string;
-    location: [number, number];
+    state: string;
     sortOrder: 'asc' | 'desc';
 }

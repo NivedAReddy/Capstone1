@@ -1,8 +1,3 @@
-export interface Location {
-  lat?: number;
-  lon?: number;
-}
-
 export interface MinorityServing {
   historically_black?: number;
   predominantly_black?: number;

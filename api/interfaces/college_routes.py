@@ -29,21 +29,21 @@ def search_colleges():
     }
     if name := request.args.get('name'):
         params['school.name'] = name
-    min_acceptance = request.args.get('min_acceptance', '0')
-    max_acceptance = request.args.get('max_acceptance', '1')
-    if min_acceptance or max_acceptance:
+    min_acceptance = request.args.get('min_acceptance')
+    max_acceptance = request.args.get('max_acceptance')
+    if min_acceptance and max_acceptance:
         params['admissions.admission_rate.overall__range'] = f'{min_acceptance}..{max_acceptance}'
-    min_act = request.args.get('min_act', '1')
-    max_act = request.args.get('max_act', '36')
-    if min_act or max_act:
+    min_act = request.args.get('min_act')
+    max_act = request.args.get('max_act')
+    if min_act and max_act:
         params['admissions.act_scores.midpoint.cumulative__range'] = f'{min_act}..{max_act}'
-    min_tuition_in = request.args.get('min_tuition_in', '0')
-    max_tuition_in = request.args.get('max_tuition_in', '70000')
-    if min_tuition_in or max_tuition_in:
+    min_tuition_in = request.args.get('min_tuition_in')
+    max_tuition_in = request.args.get('max_tuition_in')
+    if min_tuition_in and max_tuition_in:
         params['cost.tuition.in_state__range'] = f'{min_tuition_in}..{max_tuition_in}'
-    min_tuition_out = request.args.get('min_tuition_out', '0')
-    max_tuition_out = request.args.get('max_tuition_out', '70000')
-    if min_tuition_out or max_tuition_out:
+    min_tuition_out = request.args.get('min_tuition_out')
+    max_tuition_out = request.args.get('max_tuition_out')
+    if min_tuition_out and max_tuition_out:
         params['cost.tuition.out_of_state__range'] = f'{min_tuition_out}..{max_tuition_out}'
     if request.args.get('historically_black') == 'true':
         params['school.minority_serving.historically_black'] = 1
@@ -59,6 +59,8 @@ def search_colleges():
         params['school.minority_serving.aanipi'] = 1
     if request.args.get('online_only') == 'true':
         params['school.online_only'] = 1
+    if state := request.args.get('state'):
+        params['school.state'] = state
 
     print("final params:", params)
     
