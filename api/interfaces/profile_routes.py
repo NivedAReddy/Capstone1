@@ -14,7 +14,7 @@ import gotrue.errors
 load_dotenv()
 
 # Create blueprint
-profile_routes = Blueprint('profile', __name__, url_prefix='/api/profile')
+profile_routes = Blueprint('profile_routes', __name__, url_prefix='/api/profile')
 
 # Initialize Supabase client
 supabase_url = os.getenv("SUPABASE_URL")
