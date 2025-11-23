@@ -110,10 +110,11 @@ export function FiltersPanel() {
       <div>
         <h3 className="mb-3 text-sm font-medium text-muted-foreground">Location</h3>
         <div className="space-y-3">
-          <Input type="text" placeholder="Enter latitude coordinate" className="h-9" />
-          <Input type="text" placeholder="Enter longitude coordinate" className="h-9" />
+          <Input type="text" placeholder="Enter state" className="h-9" value={filters.state || ''} onChange={(e) => updateFilter('state', e.target.value)} />
         </div>
       </div>
+      <Separator />
+      <Separator />
     </div>
   );
 }
