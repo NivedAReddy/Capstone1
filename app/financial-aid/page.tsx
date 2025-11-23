@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { ResponsivePageLayout } from '@/components/responsive/ResponsivePageLayout';
 import { ProfileDropdown } from '@/app/components/ProfileDropdown';
 import { SearchIcon } from 'lucide-react';
+import { getStaticNavLinks } from '@/lib/navigation';
 
 // Type definitions
 interface Filter {
@@ -77,12 +78,7 @@ const ScholarshipFinancialAidExplorer: React.FC = () => {
     }
   ];
 
-  const navLinks = [
-    { href: '/dashboard', label: 'Dashboard' },
-    { href: '/search', label: 'Search' },
-    { href: '/essay-guidance', label: 'Essay' },
-    { href: '/resume-guidance', label: 'Resume' }
-  ];
+  const navLinks = getStaticNavLinks();
 
   return (
     <ResponsivePageLayout

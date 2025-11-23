@@ -180,7 +180,7 @@ Resume Content:
             ],
             max_tokens=800,
         )
-        feedback = response.choices[0].message['content'].strip()
+        feedback = response.choices[0].message.content.strip()
         data = {
             "uploaded_at": datetime.utcnow().isoformat(),
             "resume_content": resume_text,

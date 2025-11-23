@@ -12,6 +12,7 @@ import { ProfileDropdown } from '@/app/components/ProfileDropdown';
 import { EssayGrade } from '@/app/features/essay-guidance/types/essay-guidance.types';
 import { EssayGradingResults } from '@/app/features/essay-guidance/components/EssayGradingResults';
 import ReactMarkdown from 'react-markdown';
+import { useNavigation } from '@/lib/navigation';
 
 export default function EssayGuidance() {
   const [responses, setResponses] = useState({
@@ -27,14 +28,9 @@ export default function EssayGuidance() {
   const [essayGrade, setEssayGrade] = useState<EssayGrade | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [gradingError, setGradingError] = useState<string | null>(null);
+  const navLinks = useNavigation();
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
-
-  const navLinks = [
-    { href: '/dashboard', label: 'Dashboard' },
-    { href: '/search', label: 'Search' },
-    { href: '/essay-guidance', label: 'Essay', isActive: true },
-  ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;

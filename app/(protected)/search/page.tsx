@@ -7,17 +7,13 @@ import { ResponsiveFiltersPanel, MobileFilterToggle } from '@/components/respons
 import { FiltersProvider } from '@/app/features/search/store/filters.context';
 import { ProfileDropdown } from '@/app/components/ProfileDropdown';
 import { ResponsivePageLayout } from '@/components/responsive/ResponsivePageLayout';
-
-const navLinks = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/search", label: "Search", isActive: true },
-  { href: "/essay-guidance", label: "Essay" },
-];
+import { useNavigation } from '@/lib/navigation';
 
 export default function SearchPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isFiltersPanelOpen, setIsFiltersPanelOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const navLinks = useNavigation();
 
   useEffect(() => {
     const checkScreenSize = () => {
