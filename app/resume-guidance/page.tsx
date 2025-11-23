@@ -29,7 +29,7 @@ export default function ResumeService() {
     formData.append('resume', selectedFile);
 
     try {
-      const response = await fetch('http://localhost:5000/api/openai/upload-resume', {
+      const response = await fetch('http://localhost:5001/api/openai/upload-resume', {
         method: 'POST',
         body: formData,
       });

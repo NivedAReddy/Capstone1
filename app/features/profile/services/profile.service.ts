@@ -31,7 +31,7 @@ export interface Extracurricular {
 
 // API Service with LocalStorage fallback
 class ProfileService {
-  private baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+  private baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
   private PROFILE_KEY = 'collegiate_profile';
   private AWARDS_KEY = 'collegiate_awards';
   private EXTRACURRICULARS_KEY = 'collegiate_extracurriculars';

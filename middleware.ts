@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 const protectedPaths = ['/search', '/dashboard'];
 const authPaths = ['/login', '/signup'];
 
-const apiUrl = process.env.API_URL || 'http://localhost:5000';
+const apiUrl = process.env.API_URL || 'http://localhost:5001';
 
 // Client-side fast validation of JWT format and expiration
 function isJwtValid(token: string): boolean {

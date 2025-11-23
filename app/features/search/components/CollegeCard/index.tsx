@@ -17,7 +17,7 @@ export function CollegeCard({ college, onUpdateDashboard, isInDashboard: initial
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [isInDashboard, setIsInDashboard] = useState(initialIsInDashboard);
-    const API_URL = process.env.API_URL || 'http://localhost:5000';
+    const API_URL = process.env.API_URL || 'http://localhost:5001';
 
     // Use the provided isInDashboard value when it changes
     useEffect(() => {

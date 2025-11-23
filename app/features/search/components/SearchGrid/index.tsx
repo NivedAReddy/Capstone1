@@ -25,7 +25,7 @@ export const SearchGrid: React.FC<SearchGridProps> = ({ searchQuery }) => {
 
         setDashboardLoading(true);
         try {
-            const API_URL = process.env.API_URL || 'http://localhost:5000';
+            const API_URL = process.env.API_URL || 'http://localhost:5001';
             const response = await fetch(`${API_URL}/api/database/list`, {
                 headers: { 
                     'Authorization': `Bearer ${token}`

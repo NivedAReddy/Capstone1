@@ -36,7 +36,7 @@ WORKDIR /app
 # Set environment variables
 ENV NODE_ENV=production
 ENV HOSTNAME="0.0.0.0"
-ENV API_URL=http://backend:5000
+ENV API_URL=http://backend:5001
 
 # Create a user to run the app (for security reasons)
 RUN addgroup --system --gid 1001 nodejs

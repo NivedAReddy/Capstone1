@@ -4,14 +4,14 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - API_URL=http://backend:5000
+      - API_URL=http://backend:5001
     depends_on:
       - backend
 
   backend:
     build: ./api
     ports:
-      - "5000:5000"
+      - "5001:5001"
     volumes:
       - ./api:/app
     env_file:
