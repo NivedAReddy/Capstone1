@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-const protectedPaths = ['/search', '/dashboard'];
+const protectedPaths = ['/search', '/dashboard', '/profile', '/essay-guidance', '/resume-guidance'];
 const authPaths = ['/login', '/signup'];
 
 const apiUrl = process.env.API_URL || 'http://localhost:5001';
@@ -65,6 +65,8 @@ export const config = {
     '/search/:path*',
     '/dashboard/:path*',
     '/profile/:path*',
+    '/essay-guidance/:path*',
+    '/resume-guidance/:path*',
     '/login',
     '/signup',
   ],

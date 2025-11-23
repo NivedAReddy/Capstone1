@@ -191,3 +191,145 @@ Resume Content:
     except Exception as e:
         print("Error processing resume:", e)
         return jsonify({"error": "Error processing resume."}), 500
+
+# Essay Grading and Feedback Endpoint (using ChatGPT)
+@openai_routes.route('/grade-essay', methods=['POST'])
+def grade_essay():
+    payload = request.get_json(silent=True) or {}
+    essay = (payload.get('essay') or '').strip()
+    context = (payload.get('context') or '').strip()  # optional (e.g., prompt, school, word cap)
+
+    if not essay:
+        return jsonify({"error": "Missing 'essay' in request body"}), 400
+
+    wc = len(essay.split())
+    chars = len(essay)
+
+    try:
+        client = openai.OpenAI(api_key=OPENAI_API_KEY)
+
+        # A lean, explicit rubric that normalizes to 10.
+        # If we want, we can tweak weights but keep them summing to 1.0
+        rubric_weights = {
+            "clarity_and_thesis": 0.18,
+            "voice_and_authenticity": 0.18,
+            "structure_and_flow": 0.18,
+            "evidence_and_specificity": 0.16,
+            "style_and_readability": 0.14,
+            "mechanics_and_grammar": 0.10,
+            "impact_and_memorability": 0.06
+        }
+
+        system_msg = (
+            "You are an expert college admissions essay grader. "
+            "Be fair, specific, and actionable. "
+            "Use the provided rubric and weights to compute a final score on a 0–10 scale (allow .1 precision). "
+                "Consider any provided context (essay prompt, school requirements, word limits) when evaluating. "
+            "Cite specific lines/phrases when possible. "
+            "Return ONLY valid JSON matching the schema—no extra text."
+        )
+
+        # Ask for strict JSON back
+        response = client.chat.completions.create(
+            model="gpt-4o",
+            response_format={"type": "json_object"},
+            temperature=0.2,               # low temp for consistency
+            max_tokens=900,
+            messages=[
+                {"role": "system", "content": system_msg},
+                {
+                    "role": "user",
+                    "content": json.dumps({
+                        "essay": essay,
+                        "metadata": {
+                            "word_count": wc,
+                            "char_count": chars,
+                            "context": context
+                        },
+                        "rubric_weights": rubric_weights,
+                            "instructions": (  
+                                "Grade this essay based on the rubric. "
+                                + (f"Consider this context when evaluating: {context}. " if context else "")
+                                + "Factor any mentioned prompts or requirements into your assessment. Mention how it influenced your evaluation in the summary."
+                        ),
+                        # Tell the model the exact JSON we want back
+                        "return_schema": {
+                            "type": "object",
+                            "required": [
+                                "score",
+                                "summary",
+                                "rubric_scores",
+                                "strengths",
+                                "weaknesses",
+                                "priority_fixes",
+                            ],
+                            "properties": {
+                                "score": {
+                                    "type": "number",
+                                    "description": "Overall score 0–10 (weighted by rubric)."
+                                },
+                                "summary": {
+                                    "type": "string",
+                                    "description": "3–5 sentence evaluator summary that considers the context and rubric."
+                                },
+                                "rubric_scores": {
+                                    "type": "object",
+                                    "description": "Per-criterion 0–10 scores and rationale.",
+                                    "properties": {
+                                        "clarity_and_thesis": {"type": "object", "properties": {"score": {"type":"number"}, "reason": {"type":"string"}}},
+                                        "voice_and_authenticity": {"type": "object", "properties": {"score": {"type":"number"}, "reason": {"type":"string"}}},
+                                        "structure_and_flow": {"type": "object", "properties": {"score": {"type":"number"}, "reason": {"type":"string"}}},
+                                        "evidence_and_specificity": {"type": "object", "properties": {"score": {"type":"number"}, "reason": {"type":"string"}}},
+                                        "style_and_readability": {"type": "object", "properties": {"score": {"type":"number"}, "reason": {"type":"string"}}},
+                                        "mechanics_and_grammar": {"type": "object", "properties": {"score": {"type":"number"}, "reason": {"type":"string"}}},
+                                        "impact_and_memorability": {"type": "object", "properties": {"score": {"type":"number"}, "reason": {"type":"string"}}}
+                                    }
+                                },
+                                "strengths": {
+                                    "type": "array",
+                                    "items": {"type": "string"},
+                                    "description": "Plain-language bullets highlighting what worked well."
+                                },
+                                "weaknesses": {
+                                    "type": "array",
+                                    "items": {"type": "string"},
+                                    "description": "Plain-language bullets highlighting issues."
+                                },
+                                "priority_fixes": {
+                                    "type": "array",
+                                    "description": "Top 3–5 actionable edits with examples.",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "issue": {"type": "string"},
+                                            "why_it_matters": {"type": "string"},
+                                            "how_to_fix": {"type": "string"},
+                                            "before_example": {"type": "string"},
+                                            "after_example": {"type": "string"}
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    })
+                }
+            ],
+        )
+
+        result_json = response.choices[0].message.content
+        result = json.loads(result_json)
+
+        # Return clean API payload
+        return jsonify({
+            "score": result.get("score"),
+            "summary": result.get("summary"),
+            "rubric_scores": result.get("rubric_scores"),
+            "strengths": result.get("strengths", []),
+            "weaknesses": result.get("weaknesses", []),
+            "priority_fixes": result.get("priority_fixes", []),
+            "meta": {"word_count": wc, "char_count": chars}
+        }), 200
+
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({"error": str(e)}), 500
