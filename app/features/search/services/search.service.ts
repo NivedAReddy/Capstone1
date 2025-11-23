@@ -27,7 +27,7 @@ export async function searchColleges({ filters, signal }: { filters: Filters; si
     params.append('distance_only', 'true');
   }
 
-  const apiUrl = process.env.API_URL || 'http://localhost:5001';
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
   const MAX_RETRIES = 3;
   let retries = 0;
   let error;
