@@ -209,7 +209,7 @@ def grade_essay():
         client = openai.OpenAI(api_key=OPENAI_API_KEY)
 
         # A lean, explicit rubric that normalizes to 10.
-        # You can tweak weights but keep them summing to 1.0
+        # If we want, we can tweak weights but keep them summing to 1.0
         rubric_weights = {
             "clarity_and_thesis": 0.18,
             "voice_and_authenticity": 0.18,
@@ -224,6 +224,7 @@ def grade_essay():
             "You are an expert college admissions essay grader. "
             "Be fair, specific, and actionable. "
             "Use the provided rubric and weights to compute a final score on a 0–10 scale (allow .1 precision). "
+                "Consider any provided context (essay prompt, school requirements, word limits) when evaluating. "
             "Cite specific lines/phrases when possible. "
             "Return ONLY valid JSON matching the schema—no extra text."
         )
@@ -246,6 +247,11 @@ def grade_essay():
                             "context": context
                         },
                         "rubric_weights": rubric_weights,
+                            "instructions": (  
+                                "Grade this essay based on the rubric. "
+                                + (f"Consider this context when evaluating: {context}. " if context else "")
+                                + "Factor any mentioned prompts or requirements into your assessment. Mention how it influenced your evaluation in the summary."
+                        ),
                         # Tell the model the exact JSON we want back
                         "return_schema": {
                             "type": "object",
@@ -264,7 +270,7 @@ def grade_essay():
                                 },
                                 "summary": {
                                     "type": "string",
-                                    "description": "3–5 sentence evaluator summary."
+                                    "description": "3–5 sentence evaluator summary that considers the context and rubric."
                                 },
                                 "rubric_scores": {
                                     "type": "object",
