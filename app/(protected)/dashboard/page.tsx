@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ResponsivePageLayout } from '@/components/responsive/ResponsivePageLayout';
 import { ProfileDropdown } from '@/app/components/ProfileDropdown';
+import { useNavigation } from '@/lib/navigation';
 
 
 export default function StudentDashboard() {
@@ -16,13 +17,7 @@ export default function StudentDashboard() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [searchFilter, setSearchFilter] = useState('');
-
-    // Navigation links for the header
-    const navLinks = [
-        { href: '/dashboard', label: 'Dashboard', isActive: true },
-        { href: '/search', label: 'Search' },
-        { href: '/essay-guidance', label: 'Essay' },
-    ];
+    const navLinks = useNavigation();
 
     const fetchSavedColleges = async () => {
         const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
@@ -123,6 +118,7 @@ export default function StudentDashboard() {
                 <div className="flex justify-between items-start w-full gap-6">
 
                     {/* Left Sidebar for Progress and Deadlines */}
+                    {/* TODO: Replace this with actual data driven values */}
                     <div className="w-full md:w-2/5 space-y-5">
                         <h3 className="font-bold text-xl">My Progress</h3>
                         <div className="p-4 border rounded-lg shadow-sm bg-white space-y-3 flex flex-col justify-center">
@@ -130,14 +126,6 @@ export default function StudentDashboard() {
                                 Your college tasks and application progress will appear here.
                             </p>
                         </div>
-                        <h3 className="font-bold text-xl">Resume guidance</h3>
-                        <div className="flex flex-col items-center justify-center min-h-[180px] border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-primary hover:bg-gray-50 transition">
-                            <p className="text-sm text-muted-foreground">
-                            <span className="font-semibold text-primary">Click to upload</span> or drag your file here
-                            </p>
-                            <p className="text-xs text-gray-400 mt-1">PDF, DOCX, or TXT</p>
-                        </div>
-                    
                         <div className="space-y-2 mt-8 p-4 border rounded-lg">
                             <h3 className="font-bold">Upcoming Deadlines</h3>
                             <p className="text-gray-500">No upcoming deadlines</p>

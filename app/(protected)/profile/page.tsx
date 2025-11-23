@@ -8,6 +8,7 @@ import { ProfileDropdown } from '@/app/components/ProfileDropdown';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { useNavigation } from '@/lib/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -79,11 +80,7 @@ export default function ProfilePage() {
     }
   }, [profile]);
 
-  const navLinks = [
-    { href: '/dashboard', label: 'Dashboard' },
-    { href: '/search', label: 'Search' },
-    { href: "/essay-guidance", label: "Essay" },
-  ];
+  const navLinks = useNavigation();
 
   const goToDashboard = () => {
     router.push('/dashboard');
