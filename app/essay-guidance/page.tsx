@@ -29,7 +29,7 @@ export default function EssayGuidance() {
 
   const handleSubmit = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/openai/generate-outline', {
+      const response = await fetch('http://localhost:5001/api/openai/generate-outline', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(responses),

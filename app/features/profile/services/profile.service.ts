@@ -1,4 +1,9 @@
 // Type definitions
+
+// TODO: Remove these types from this service class. This should go under types/
+// I'm keeping this here to avoid a temporary headache, but a lot of the codebase uses this Student Profile, 
+// and some of it uses the new UserProfile type from types/. Need to refactor later to use UserProfile everywhere.
+
 export interface StudentProfile {
   id?: string;
   full_name: string;
@@ -31,7 +36,7 @@ export interface Extracurricular {
 
 // API Service with LocalStorage fallback
 class ProfileService {
-  private baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+  private baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
   private PROFILE_KEY = 'collegiate_profile';
   private AWARDS_KEY = 'collegiate_awards';
   private EXTRACURRICULARS_KEY = 'collegiate_extracurriculars';

@@ -27,14 +27,14 @@ export async function searchColleges({ filters, signal }: { filters: Filters; si
     params.append('distance_only', 'true');
   }
 
-  const apiUrl = process.env.API_URL || 'http://localhost:5000';
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
   const MAX_RETRIES = 3;
   let retries = 0;
   let error;
 
   while (retries < MAX_RETRIES) {
     try {
-      const response = await fetch(`${apiUrl}/api/colleges/search?${params.toString()}`, { signal });
+      const response = await fetch(`${apiUrl}/api/college/search?${params.toString()}`, { signal });
 
       if (!response.ok) {
         throw new Error(`Failed to fetch colleges: ${response.status}`);

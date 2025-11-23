@@ -15,6 +15,7 @@ const navLinks = [
 export default function ResumeService() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [feedback, setFeedback] = useState<string>('');
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -29,7 +30,7 @@ export default function ResumeService() {
     formData.append('resume', selectedFile);
 
     try {
-      const response = await fetch('http://localhost:5000/api/openai/upload-resume', {
+      const response = await fetch(`${API_URL}/api/openai/upload-resume`, {
         method: 'POST',
         body: formData,
       });
