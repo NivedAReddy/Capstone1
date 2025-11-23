@@ -38,7 +38,8 @@ export function DoubleRangeFilter({
                         className="w-full"
                     />
                     <div className="flex justify-between text-sm">
-                        
+                        <div>{formatValue(value[0])}</div> {/* formatValue is the function to format the displayed values */}
+                        <div>{formatValue(value[1])}</div>
                     </div>
                 </div>
             </CardContent>
