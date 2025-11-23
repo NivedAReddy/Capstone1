@@ -8,7 +8,7 @@ from os.path import join, dirname
 
 college_routes = Blueprint('college_routes', __name__, url_prefix='/api/college')
 # Since college_routes.py is in "api/interfaces" and .env is in "api",
-# we need to go up one directory:
+# we need to go up one directory: (outside api/) then load .env
 load_dotenv(join(dirname(__file__), '..', '.env'))
 
 # Configuration for the College Scorecard API 
