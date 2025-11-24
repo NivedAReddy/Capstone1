@@ -14,6 +14,7 @@ const NAV_LINKS: Omit<NavLink, 'isActive'>[] = [
   { href: '/search', label: 'Search' },
   { href: '/essay-guidance', label: 'Essay' },
   { href: '/resume-guidance', label: 'Resume' },
+  { href: '/counselor-dashboard', label: 'Counselor' },
 ];
 
 export function useNavigation(): NavLink[] {
